@@ -1,0 +1,6 @@
+{
+  "and": [
+    { "starts_with": [{ "$ref": "some-ref" }, "admin@"] },
+    { "ends_with": [{ "var": "email" }, { "$ref": "some-ref" }] }
+  ]
+}
