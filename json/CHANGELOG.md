@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.16](https://github.com/open-feature/flagd-schemas/compare/json/json-schema-v0.2.15...json/json-schema-v0.2.16) (2026-12-10)
+
+
+### ✨ New Features
+
+* tighten targeting op args ([#239](https://github.com/open-feature/flagd-schemas/issues/239)) ([f295aae](https://github.com/open-feature/flagd-schemas/commit/f295aae4b493ce750c3024c4843dac7ad77ffa17))
+
 ## [0.2.15](https://github.com/open-feature/flagd-schemas/compare/json/json-schema-v0.2.14...json/json-schema-v0.2.15) (2026-03-31)
 
 
