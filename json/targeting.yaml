@@ -370,7 +370,7 @@ definitions:
   stringCompareArg:
     oneOf:
       - type: string
-      - $ref: "#/definitions/anyRule"
+      - $ref: "#/definitions/ruleArg"
   stringCompareArgs:
     type: array
     minItems: 2
