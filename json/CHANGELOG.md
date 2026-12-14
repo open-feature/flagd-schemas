@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.16](https://github.com/open-feature/flagd-schemas/compare/json/json-schema-v0.2.15...json/json-schema-v0.2.16) (2026-12-14)
+
+
+### 🐛 Bug Fixes
+
+* allow $ref in starts_with/ends_with args ([#242](https://github.com/open-feature/flagd-schemas/issues/242)) ([fb8ff57](https://github.com/open-feature/flagd-schemas/commit/fb8ff5750acf9f1dcf2fcdfe0212ddbfce8c2f43))
+
+
+### ✨ New Features
+
+* tighten targeting op args ([#239](https://github.com/open-feature/flagd-schemas/issues/239)) ([f295aae](https://github.com/open-feature/flagd-schemas/commit/f295aae4b493ce750c3024c4843dac7ad77ffa17))
+
 ## [0.2.15](https://github.com/open-feature/flagd-schemas/compare/json/json-schema-v0.2.14...json/json-schema-v0.2.15) (2026-03-31)
 
 
