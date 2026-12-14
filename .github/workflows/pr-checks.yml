@@ -46,3 +46,14 @@ jobs:
       - name: Check no diff 
         run: |
           if [ ! -z "$(git status --porcelain)" ]; then echo "JSON schema generation produced diff. Run 'make gen-schema-json' and commit results."; exit 1; fi
+
+  ci-gate:
+    name: CI Gate
+    if: always()
+    needs: [buf, validate-schema]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: open-feature/.github/actions/ci-gate@ce08d12fe76df42671d9fe1c4ef973c6f9ca71ec # main
+        with:
+          needs-json: ${{ toJSON(needs) }}
