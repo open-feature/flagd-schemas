@@ -667,6 +667,9 @@
       ]
     },
     "anyRule": {
+      "$comment": "a JSON Logic rule has exactly one operator key",
+      "type": "object",
+      "maxProperties": 1,
       "anyOf": [
         {
           "$ref": "#/definitions/varRule"
