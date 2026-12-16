@@ -130,16 +130,204 @@
         }
       }
     },
-    "scalarArg": {
+    "numberResult": {
+      "$comment": "the *Result lists classify every op by return type for typed args; TestOperationResultTypes keeps them in sync with the op definitions",
+      "description": "Operations that return a number.",
+      "enum": [
+        "+",
+        "-",
+        "*",
+        "/",
+        "%",
+        "max",
+        "min"
+      ]
+    },
+    "booleanResult": {
+      "description": "Operations that return a boolean.",
+      "enum": [
+        "==",
+        "===",
+        "!=",
+        "!==",
+        "!",
+        "!!",
+        ">",
+        ">=",
+        "<",
+        "<=",
+        "all",
+        "none",
+        "some",
+        "in",
+        "starts_with",
+        "ends_with",
+        "sem_ver"
+      ]
+    },
+    "stringResult": {
+      "description": "Operations that return a string.",
+      "enum": [
+        "cat",
+        "substr"
+      ]
+    },
+    "arrayResult": {
+      "description": "Operations that return an array.",
+      "enum": [
+        "map",
+        "filter",
+        "merge",
+        "missing",
+        "missing_some"
+      ]
+    },
+    "anyResult": {
+      "$comment": "always allowed in typed args, since their result type can't be known statically",
+      "description": "Operations that return one of their arguments or a context value, so their result type isn't fixed.",
+      "enum": [
+        "var",
+        "if",
+        "or",
+        "and",
+        "reduce",
+        "fractional"
+      ]
+    },
+    "scalarRuleArg": {
+      "$comment": "a rule has a single key (its op), so propertyNames checks the op's result type",
+      "description": "A rule or reference that can be used as a number or string.",
       "oneOf": [
         {
-          "$ref": "#/definitions/ruleArg"
+          "$ref": "#/definitions/reference"
         },
         {
-          "type": "null"
+          "allOf": [
+            {
+              "$ref": "#/definitions/anyRule"
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "anyOf": [
+                  {
+                    "$ref": "#/definitions/numberResult"
+                  },
+                  {
+                    "$ref": "#/definitions/stringResult"
+                  },
+                  {
+                    "$ref": "#/definitions/anyResult"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "numberRuleArg": {
+      "$comment": "a rule has a single key (its op), so propertyNames checks the op's result type; strings are excluded since json-logic-java doesn't coerce them here",
+      "description": "A rule or reference that can be used as a number.",
+      "oneOf": [
+        {
+          "$ref": "#/definitions/reference"
         },
         {
-          "type": "boolean"
+          "allOf": [
+            {
+              "$ref": "#/definitions/anyRule"
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "anyOf": [
+                  {
+                    "$ref": "#/definitions/numberResult"
+                  },
+                  {
+                    "$ref": "#/definitions/anyResult"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "stringRuleArg": {
+      "$comment": "a rule has a single key (its op), so propertyNames checks the op's result type",
+      "description": "A rule or reference that can be used as a string.",
+      "oneOf": [
+        {
+          "$ref": "#/definitions/reference"
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/definitions/anyRule"
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "anyOf": [
+                  {
+                    "$ref": "#/definitions/stringResult"
+                  },
+                  {
+                    "$ref": "#/definitions/anyResult"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "arrayRuleArg": {
+      "$comment": "a rule has a single key (its op), so propertyNames checks the op's result type",
+      "description": "A rule or reference that can be used as an array.",
+      "oneOf": [
+        {
+          "$ref": "#/definitions/reference"
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/definitions/anyRule"
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "anyOf": [
+                  {
+                    "$ref": "#/definitions/arrayResult"
+                  },
+                  {
+                    "$ref": "#/definitions/anyResult"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "arrayArg": {
+      "oneOf": [
+        {
+          "$ref": "#/definitions/arrayRuleArg"
+        },
+        {
+          "type": "array"
+        }
+      ]
+    },
+    "scalarArg": {
+      "$comment": "null and booleans are excluded since implementations coerce them inconsistently",
+      "oneOf": [
+        {
+          "$ref": "#/definitions/scalarRuleArg"
         },
         {
           "type": "number"
@@ -183,7 +371,7 @@
     "integerArg": {
       "oneOf": [
         {
-          "$ref": "#/definitions/ruleArg"
+          "$ref": "#/definitions/numberRuleArg"
         },
         {
           "type": "integer"
@@ -200,7 +388,7 @@
           "description": "The string to take a portion of; a string, rule, or reference.",
           "oneOf": [
             {
-              "$ref": "#/definitions/ruleArg"
+              "$ref": "#/definitions/stringRuleArg"
             },
             {
               "type": "string"
@@ -233,7 +421,7 @@
       "maxItems": 2,
       "items": [
         {
-          "$ref": "#/definitions/args"
+          "$ref": "#/definitions/arrayArg"
         },
         {
           "title": "Condition",
@@ -260,9 +448,12 @@
         {
           "title": "Target",
           "description": "The string or array to search; a string, array, rule, or reference.",
-          "oneOf": [
+          "anyOf": [
             {
-              "$ref": "#/definitions/ruleArg"
+              "$ref": "#/definitions/stringRuleArg"
+            },
+            {
+              "$ref": "#/definitions/arrayRuleArg"
             },
             {
               "type": "string"
@@ -417,7 +608,17 @@
         "map": {
           "title": "Map Operation",
           "description": "Perform an action on every member of an array. Note, that inside the logic being used to map, var operations are relative to the array element being worked on.",
-          "$ref": "#/definitions/binaryOp"
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": [
+            {
+              "$ref": "#/definitions/arrayArg"
+            },
+            {
+              "$ref": "#/definitions/args"
+            }
+          ]
         },
         "reduce": {
           "title": "Reduce Operation",
@@ -425,9 +626,17 @@
           "type": "array",
           "minItems": 3,
           "maxItems": 3,
-          "items": {
-            "$ref": "#/definitions/args"
-          }
+          "items": [
+            {
+              "$ref": "#/definitions/arrayArg"
+            },
+            {
+              "$ref": "#/definitions/args"
+            },
+            {
+              "$ref": "#/definitions/args"
+            }
+          ]
         },
         "filter": {
           "title": "Filter Operation",
@@ -470,7 +679,7 @@
         "cat": {
           "title": "Concatenate Operation",
           "description": "Concatenate all the supplied arguments. Note that this is not a join or implode operation, there is no \"glue\" string.",
-          "$ref": "#/definitions/variadicOp"
+          "$ref": "#/definitions/scalarVariadicOp"
         },
         "substr": {
           "title": "Substring Operation",
@@ -485,7 +694,7 @@
           "type": "string"
         },
         {
-          "$ref": "#/definitions/ruleArg"
+          "$ref": "#/definitions/stringRuleArg"
         }
       ]
     },
@@ -585,7 +794,7 @@
               "minimum": 0
             },
             {
-              "$ref": "#/definitions/anyRule"
+              "$ref": "#/definitions/numberRuleArg"
             }
           ]
         }

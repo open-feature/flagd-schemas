@@ -1,6 +1,7 @@
 package flagd_definitions_test
 
 import (
+	"encoding/json"
 	"fmt"
 	flagd_definitions "github.com/open-feature/flagd-schemas/json"
 	"log"
@@ -82,6 +83,48 @@ func TestNegativeTargetingParsing(t *testing.T) {
 	if err := walkPath(false, "./test/targeting/negative"); err != nil {
 		t.Error(err)
 		t.FailNow()
+	}
+}
+
+// each op must be listed in exactly one *Result definition; otherwise new ops are silently rejected in typed args
+func TestOperationResultTypes(t *testing.T) {
+	var schema struct {
+		Definitions map[string]struct {
+			AnyOf []struct {
+				Ref string `json:"$ref"`
+			} `json:"anyOf"`
+			Properties map[string]json.RawMessage `json:"properties"`
+			Enum       []string                   `json:"enum"`
+		} `json:"definitions"`
+	}
+	if err := json.Unmarshal([]byte(flagd_definitions.TargetingSchema), &schema); err != nil {
+		t.Fatal(err)
+	}
+
+	ops := map[string]bool{}
+	for _, rule := range schema.Definitions["anyRule"].AnyOf {
+		for op := range schema.Definitions[strings.TrimPrefix(rule.Ref, "#/definitions/")].Properties {
+			ops[op] = true
+		}
+	}
+
+	results := map[string]string{}
+	for _, def := range []string{"numberResult", "booleanResult", "stringResult", "arrayResult", "anyResult"} {
+		for _, op := range schema.Definitions[def].Enum {
+			if prev, ok := results[op]; ok {
+				t.Errorf("operation %q is in both %s and %s", op, prev, def)
+			}
+			if !ops[op] {
+				t.Errorf("%s lists unknown operation %q", def, op)
+			}
+			results[op] = def
+		}
+	}
+
+	for op := range ops {
+		if _, ok := results[op]; !ok {
+			t.Errorf("operation %q has no result type; add it to one of the *Result definitions", op)
+		}
 	}
 }
 

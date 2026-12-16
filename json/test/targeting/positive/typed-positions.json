@@ -1,0 +1,22 @@
+{
+  "and": [
+    { "+": [{ "var": "x" }, { "if": [true, 1, 2] }, { "$ref": "some-ref" }, "3.14"] },
+    { "+": [{ "substr": [{ "var": "id" }, 0, 3] }, 1] },
+    { "<": [{ "cat": ["1", "0"] }, 5] },
+    { "cat": ["v", 1.5, { "var": "x" }, { "+": [1, 2] }] },
+    { "substr": [{ "cat": ["a", "b"] }, { "-": [{ "var": "n" }, 1] }] },
+    { "starts_with": [{ "cat": ["a", { "var": "x" }] }, { "$ref": "some-ref" }] },
+    { "in": ["a", { "cat": ["a", "b"] }] },
+    { "in": ["a", { "merge": [["a"], ["b"]] }] },
+    { "some": [{ "merge": [[1], [2]] }, true] },
+    { "all": [{ "missing": ["a"] }, true] },
+    { "none": [{ "filter": [{ "var": "x" }, true] }, true] },
+    { "map": [{ "var": "x" }, { "var": "" }] },
+    { "reduce": [{ "map": [{ "var": "x" }, { "var": "" }] }, { "+": [{ "var": "current" }, { "var": "accumulator" }] }, 0] },
+    { "fractional": [["on", { "+": [{ "var": "w" }, 1] }], ["off", { "var": "w" }]] },
+    { "+": [{ "reduce": [{ "var": "x" }, { "+": [{ "var": "current" }, { "var": "accumulator" }] }, 0] }, { "fractional": [["1", 1]] }] },
+    { "cat": [{ "or": [{ "var": "a" }, "b"] }, { "and": [{ "var": "a" }, "b"] }] },
+    { "some": [{ "if": [true, [1], [2]] }, true] },
+    { "all": [{ "$ref": "some-ref" }, true] }
+  ]
+}
