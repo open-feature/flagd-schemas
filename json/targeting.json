@@ -227,7 +227,7 @@
       ]
     },
     "numberRuleArg": {
-      "$comment": "a rule has a single key (its op), so propertyNames checks the op's result type; strings are excluded since json-logic-java doesn't coerce them here",
+      "$comment": "a rule has a single key (its op), so propertyNames checks the op's result type; strings are excluded, since positions and weights should be numbers",
       "description": "A rule or reference that can be used as a number.",
       "oneOf": [
         {
@@ -313,6 +313,38 @@
         }
       ]
     },
+    "stringOrArrayRuleArg": {
+      "$comment": "a single definition rather than an anyOf of stringRuleArg and arrayRuleArg; a performance optimization, so the subtree is only validated once",
+      "description": "A rule or reference that can be used as a string or array.",
+      "oneOf": [
+        {
+          "$ref": "#/definitions/reference"
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/definitions/anyRule"
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "anyOf": [
+                  {
+                    "$ref": "#/definitions/stringResult"
+                  },
+                  {
+                    "$ref": "#/definitions/arrayResult"
+                  },
+                  {
+                    "$ref": "#/definitions/anyResult"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
     "arrayArg": {
       "oneOf": [
         {
@@ -324,7 +356,7 @@
       ]
     },
     "scalarArg": {
-      "$comment": "null and booleans are excluded since implementations coerce them inconsistently",
+      "$comment": "null and booleans are excluded, since math, comparisons, and concatenation should only use numbers and strings",
       "oneOf": [
         {
           "$ref": "#/definitions/scalarRuleArg"
@@ -385,7 +417,8 @@
       "items": [
         {
           "title": "Source",
-          "description": "The string to take a portion of; a string, rule, or reference.",
+          "$comment": "numbers are excluded, since substr operates on strings",
+          "description": "The string to take a portion of; a string, or a rule or reference that returns one.",
           "oneOf": [
             {
               "$ref": "#/definitions/stringRuleArg"
@@ -448,12 +481,9 @@
         {
           "title": "Target",
           "description": "The string or array to search; a string, array, rule, or reference.",
-          "anyOf": [
+          "oneOf": [
             {
-              "$ref": "#/definitions/stringRuleArg"
-            },
-            {
-              "$ref": "#/definitions/arrayRuleArg"
+              "$ref": "#/definitions/stringOrArrayRuleArg"
             },
             {
               "type": "string"
