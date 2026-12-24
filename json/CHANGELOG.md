@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.17](https://github.com/open-feature/flagd-schemas/compare/json/json-schema-v0.2.16...json/json-schema-v0.2.17) (2026-12-24)
+
+
+### ✨ New Features
+
+* add terminal resolve operator to targeting schema ([#238](https://github.com/open-feature/flagd-schemas/issues/238)) ([2d07b64](https://github.com/open-feature/flagd-schemas/commit/2d07b64b7500c34985909128236b50f204db08df))
+
 ## [0.2.16](https://github.com/open-feature/flagd-schemas/compare/json/json-schema-v0.2.15...json/json-schema-v0.2.16) (2026-12-14)
 
 
