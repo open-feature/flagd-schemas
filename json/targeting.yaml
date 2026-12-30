@@ -350,6 +350,7 @@ definitions:
         $ref: "#/definitions/scalarVariadicOp"
       "-":
         title: Subtraction Operation
+        $comment: "binary by design; with 3+ operands, implementations disagree (some subtract all, some ignore extras, some error), so nest instead: {\"-\": [{\"-\": [a, b]}, c]}"
         $ref: "#/definitions/scalarUnaryOrBinaryOp"
       max:
         title: Maximum Operation
