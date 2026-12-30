@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.18](https://github.com/open-feature/flagd-schemas/compare/json/json-schema-v0.2.17...json/json-schema-v0.2.18) (2026-12-30)
+
+
+### 📚 Documentation
+
+* explain binary-only subtraction in targeting schema ([#248](https://github.com/open-feature/flagd-schemas/issues/248)) ([e811549](https://github.com/open-feature/flagd-schemas/commit/e811549d94e1aef50fc1de59e63524525c7019c9))
+
 ## [0.2.17](https://github.com/open-feature/flagd-schemas/compare/json/json-schema-v0.2.16...json/json-schema-v0.2.17) (2026-12-24)
 
 
